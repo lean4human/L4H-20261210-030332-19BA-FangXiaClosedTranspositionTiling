@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 4 the ambient group consists of the 24 permutations of four points. The same indexing rule applies for all larger degrees.",
+      "clause": "symmetric-group-domain",
+      "conclusion": "The ambient group is preserved across the definition of the tile, the unrestricted candidate subset and the unique product requirement.",
+      "definitions": "Relabeling an index i in Fin n by i.val + 1 identifies its underlying set with {1,…,n}. Transport along this bijection preserves identity, products and swaps.",
+      "dependencies": "Mathlib.GroupTheory.Perm.Basic supplies the permutation group on Fin n. The relabeling only changes the names of the points.",
+      "hypotheses": "The symmetric group contains all permutations of the n-point set, with the degree bound supplied by the outer guard 4 ≤ n.",
+      "nonvacuity": "At every degree in scope the permutation group contains its identity, so universal quantification over g entails at least the equation for g = 1.",
+      "quantifiers": "For each degree n, every element g and both coordinates of a witness pair range over the same symmetric group of degree n.",
+      "scope_and_credit": "The ambient set follows the paper’s §1 and §1.1 setup and the notation used by Teng Fang and Binzhou Xia in Conjecture 4.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 4 there are six unordered pairs, hence six transpositions and one identity in the tile. Each transposition is distinct from the identity.",
+      "clause": "identity-and-transpositions",
+      "conclusion": "The membership predicate picks exactly the identity together with all transpositions, as specified by Tₙ on page 1.",
+      "definitions": "The branch t = 1 inserts the identity. Equiv.swap i j exchanges the two designated points and fixes every other point.",
+      "dependencies": "Permutation identity and Equiv.swap supply the two membership branches. The symmetry of a swap identifies the ordered witnesses for one unordered pair.",
+      "hypotheses": "The inequality i ≠ j is sufficient to enumerate the paper’s pairs i < j because swapping the two indices gives the same permutation.",
+      "nonvacuity": "The identity makes Tₙ nonempty for every n, and n ≥ 4 supplies distinct points and therefore genuine transpositions.",
+      "quantifiers": "Membership is tested for each permutation t. The existential branch chooses two distinct indices of Fin n.",
+      "scope_and_credit": "The identity-inclusive set is the paper’s first branch of Conjecture 4.1 on page 10. The transposition-only set is the second branch.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The uniqueness test includes the identity permutation. The predicate also considers the empty subset, which fails existence for g = 1.",
+      "clause": "unique-ordered-product",
+      "conclusion": "The existence part covers every g, and uniqueness makes the translates Tₙy pairwise disjoint. A fixed y gives an injective translate by group cancellation.",
+      "definitions": "The two membership tests identify p with a pair (t,y) from Tₙ × Y, and p.1 * p.2 = g expresses g = ty.",
+      "dependencies": "The group product is the multiplication on Equiv.Perm (Fin n). Lean’s ∃! over the product type expresses uniqueness of both coordinates together.",
+      "hypotheses": "Both coordinates must meet their own membership condition, and the group product places the tile element on the left.",
+      "nonvacuity": "For any tiling candidate satisfying the predicate, the witness for g = 1 supplies an actual element y in Y and hence entails the paper’s nonemptiness convention.",
+      "quantifiers": "For every g the tiling predicate asks for existence and uniqueness of an ordered pair p, with the same Y used for every g.",
+      "scope_and_credit": "This is the §1 tiling definition specialized to the left placement of Tₙ, with the inverse-closed equivalence audited separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set is allowed as a candidate and fails at the identity. The full group is a candidate and fails uniqueness because Tₙ has multiple elements in scope.",
+      "clause": "arbitrary-complement",
+      "conclusion": "The target rules out each candidate that could satisfy the product predicate. A counterexample would give a subset witnessing tiling at one eligible degree.",
+      "definitions": "Set (Equiv.Perm (Fin n)) represents a subset of the finite permutation group using membership as a predicate.",
+      "dependencies": "The premise uses only Set membership in the permutation group. The existence test supplies any needed nonemptiness independently.",
+      "hypotheses": "The arbitrary complement carries only the unique-factorization property. Normalization, subgroup structure and transitivity are absent from the premise.",
+      "nonvacuity": "The candidate type includes every subset and the tiling predicate forces Y to contain at least one element by requesting a factorization of the identity.",
+      "quantifiers": "The existential quantifier under the negation ranges over all subsets Y of the degree-n symmetric group, one candidate subset at a time.",
+      "scope_and_credit": "Page 1 defines tilings for subsets and discusses normalization as an available translation. Page 10 states the first assertion over the full tiling predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes n = 4 even though page 10 settles that case by the cardinalities 7 and 24. The following discussion’s n ≥ 5 is local to the paper.",
+      "clause": "universal-no-tiling",
+      "conclusion": "The proposition is universal nonexistence. A proof settles that assertion, and a disproof can exhibit one degree n ≥ 4 with a verified tiling.",
+      "definitions": "A tiling in this sentence uses the already defined identity-inclusive Tₙ and the exact-one-product predicate for all group elements.",
+      "dependencies": "The target uses the exact unique product predicate over a permutation group. Corollary 3.4 and the examples are partial mathematical evidence.",
+      "hypotheses": "The only explicit degree restriction is n ≥ 4, which matches the first assertion of Conjecture 4.1 at its printed threshold.",
+      "nonvacuity": "The guard is true at n = 4 and at arbitrarily large degrees. Specific known exclusions leave a genuine universal question over degrees.",
+      "quantifiers": "For every degree n at least four there is no subset Y satisfying the universally quantified factorization predicate. The guard selects the same degrees in ℕ and ℤ.",
+      "scope_and_credit": "Fang and Xia state this assertion in Conjecture 4.1 on page 10. The historical Sₙ problem is traced to Rothaus and Thompson’s 1966 work.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The correspondence includes g = 1 and t = 1 because inversion fixes the identity. It applies to all eligible n and all subsets Y.",
+      "clause": "right-to-left-inversion",
+      "conclusion": "The bijection (y,t) ↦ (t⁻¹,y⁻¹) transports existence and uniqueness for each g. This makes excluding left tilings equivalent to excluding tilings in either order.",
+      "definitions": "The identity and every transposition are self-inverse. The set Y⁻¹ consists of exactly the inverses of elements of Y.",
+      "dependencies": "This argument uses the group inverse, its involutivity and the self-inverse members of Tₙ. The inversion argument is the correspondence for the target’s left-product clause.",
+      "hypotheses": "Inversion is a bijection and reverses products. When g = yt, the equation g⁻¹ = t⁻¹y⁻¹ has its first factor in Tₙ.",
+      "nonvacuity": "Any right tiling would supply a nonempty complement and would transport to a witness for the left tiling predicate, with the same degree and a nonempty inverse complement.",
+      "quantifiers": "For any right-factor tiling with complement Y, inversion gives a left-factor tiling with complement Y⁻¹. The target ranges over that complement as well.",
+      "scope_and_credit": "The inverse-closed equivalence is explicit in the paper’s §1 on page 1 and justifies the product orientation for the first assertion on page 10.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "77524b0e29589d4ec94cc8299e632c9f50c6978b4ad4ff783e41fcdb26d47ea1",
+  "repository": "lean4human/L4H-20261210-030332-19BA-FangXiaClosedTranspositionTiling",
+  "reviewer_operation": "site-review-a-yLXU5iEsGp2p0uSgF2z6EI7B-5E54zJXcEHlwufDQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and its assumptions cover the first assertion of Fang–Xia Conjecture 4.1 in arXiv:2506.00360v3, page 10. The clauses cover the n-point symmetric group, the identity and all swaps, unique ordered products for every g, the arbitrary complement, the universal bound n ≥ 4 and the negative direction. Inversion identifies the paper’s right tilings with the left tilings quantified here. The paper’s nonemptiness convention follows by testing the identity, and its n = 4 and n = 6 exclusions are cases of the target. The source gives a separate assertion for the transposition-only tile. The frozen target is the identity-inclusive assertion.",
+  "source_digest": "f7c41cd6e133204d91fad5649416ec6743d34a0765f761e74c30c8dc07da60f3",
+  "target_id": "proposition"
+}
