@@ -24,6 +24,30 @@
           "value": "在 $S_n$ 上以全部换位为生成集的凯莱图中，$T_ny$ 是 $y$ 的闭邻域。铺砌把全部顶点划分为这样的闭邻域，因此本题等价于询问是否存在某个次数 $n\\ge 4$，使该图具有完美码。"
         }
       },
+      "review": {
+        "boundary_cases": "The guard includes n = 4, settled in the paper by |T₄| = 7 and |S₄| = 24. Page 12 also excludes n = 6. Degrees below four impose no proof obligation.",
+        "correspondence": {
+          "conclusion": "For each n ≥ 4, the Lean proposition asserts that there is no Y whose ordered products with the tile give exactly one factorization of every g in Sₙ.",
+          "correspondence": "Relabeling Fin n preserves the symmetric group and its swaps. Distinct indices enumerate the same transpositions as increasing indices. Inversion of products identifies right tilings by Tₙ with left tilings by Tₙ.",
+          "definitions": "Section 1, page 1 defines tiling by unique products and Tₙ by adjoining the identity to all transpositions. Section 1.2, pages 3–4 gives the equivalent perfect-code formulation.",
+          "hypotheses": "The guard is 4 ≤ n. The candidate complement ranges over every subset of the symmetric group on n points. Its required nonemptiness follows from existence at g = 1.",
+          "reviewer": "site-review-a-yLXU5iEsGp2p0uSgF2z6EI7B-5E54zJXcEHlwufDQ",
+          "scope": "This file formalizes the identity-inclusive first assertion. The transposition-only second assertion, the eventual classification of transitive subsets and the forbidden-intersection extremum have separate statements.",
+          "source_statement": "The first assertion of Fang–Xia Conjecture 4.1, arXiv:2506.00360v3, page 10, excludes every tiling of Sₙ by Tₙ for n ≥ 4."
+        },
+        "dependencies": "The Lean target imports Mathlib.GroupTheory.Perm.Basic and uses permutation multiplication and swaps. The source correspondence uses only relabeling, group inversion and unique ordered products.",
+        "domains": "Natural numbers satisfying 4 ≤ n match the integer degrees in the manuscript. All permutations, both factors and the unrestricted subset Y belong to the degree-n symmetric group.",
+        "evidence": {
+          "audit_sha256": "a47fd93865a4df428af6f7b4d646c364fd076a051d1d31494156fcf8ed8b2936",
+          "owner_pull_request": 1,
+          "proposal_sha256": "77524b0e29589d4ec94cc8299e632c9f50c6978b4ad4ff783e41fcdb26d47ea1"
+        },
+        "nonvacuity": "The degree guard is attained, Tₙ contains the identity, and unique factorization at g = 1 entails nonempty Y. Neither the domain nor the existential test uses a restricted class of complements.",
+        "preparer": "site-publication-fa3589ab6d3a80397315f8671c6e2675ebbe1a12",
+        "reviewer": "site-review-a-yLXU5iEsGp2p0uSgF2z6EI7B-5E54zJXcEHlwufDQ",
+        "source_sha256": "f7c41cd6e133204d91fad5649416ec6743d34a0765f761e74c30c8dc07da60f3",
+        "target_digest": "4d86259bc999447c3eb559474b535798c6c98544d14303f86faecc25db032f45"
+      },
       "source": {
         "authors": [
           "Teng Fang",
@@ -35,7 +59,7 @@
         "revision": "fa3589ab6d3a80397315f8671c6e2675ebbe1a12",
         "sha256": "f7c41cd6e133204d91fad5649416ec6743d34a0765f761e74c30c8dc07da60f3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4d86259bc999447c3eb559474b535798c6c98544d14303f86faecc25db032f45"
     }
   }
